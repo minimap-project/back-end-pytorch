@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+
+# OS / editor
+.DS_Store
+.kiro/
+
+# NOTE: the trained model (model/multitask/best_model.pt) IS committed on
+# purpose, so the backend works out of the box. Do not add *.pt here.
