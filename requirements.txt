@@ -6,3 +6,7 @@ numpy
 torch
 python-multipart==0.0.24
 python-dotenv
+
+# Apenas para exportar o modelo pra ONNX (export_onnx.py). O serviço não precisa.
+onnx
+onnxscript

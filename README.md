@@ -166,6 +166,23 @@ the source content starts at pixel (8, 8) rather than (0, 0). Clients that
 generate minimaps must reproduce both the pixel mapping and the padding to keep
 inputs in distribution.
 
+## Exporting to ONNX
+
+The companion repository `back-end` runs the same model through ONNX Runtime
+instead of PyTorch, which removes the heavy PyTorch dependency from production.
+The ONNX artifact is generated from this repository's checkpoint with:
+
+```bash
+python export_onnx.py
+```
+
+This produces `model/multitask/best_model.onnx`. Because the network returns a
+dictionary of per-target logits, the export wraps the model so it emits a fixed
+tuple of outputs (`author`, `project`, `type`); that order must match the output
+handling on the ONNX backend. The export-only dependencies (`onnx`,
+`onnxscript`) are listed at the end of `requirements.txt` and are not required
+to run the service itself.
+
 ## Notes
 
 - The trained checkpoint (`model/multitask/best_model.pt`) is committed so the
